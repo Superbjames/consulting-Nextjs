@@ -87,17 +87,6 @@ const variants = cva('flex flex-row', {
       keep: 'break-keep',
     },
   },
-  defaultVariants: {
-    size: 'base',
-    family: 'sans',
-    italic: false,
-    weight: 'normal',
-    numeric: 'default',
-    lineHeight: 'normal',
-    align: 'left',
-    textColor: 'default',
-    decoration: 'no-underline',
-  },
 })
 
 interface Props
