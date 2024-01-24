@@ -25,11 +25,11 @@ function useAddLiquidityTimeout() {
     addLiquidityTransaction,
   } = useAddLiquidity()
 
-  const addLiquidityTransactionState = getTransactionState(addLiquidityTransaction)
+  const transactionState = getTransactionState(addLiquidityTransaction)
 
-  const isConfirmingAddLiquidity = addLiquidityTransactionState === TransactionState.Confirming
-  const isAwaitingUserConfirmation = addLiquidityTransactionState === TransactionState.Loading
-  const isComplete = addLiquidityTransactionState === TransactionState.Completed
+  const isConfirmingAddLiquidity = transactionState === TransactionState.Confirming
+  const isAwaitingUserConfirmation = transactionState === TransactionState.Loading
+  const isComplete = transactionState === TransactionState.Completed
 
   // If the flow is complete or the final add liquidity transaction is
   // confirming, disable query refetches.
