@@ -11,10 +11,11 @@ import { useBreakpoints } from '@/lib/shared/hooks/useBreakpoints'
 import { AddLiquidityPreview } from './AddLiquidityPreview'
 import { AddLiquidityTimeout } from './AddLiquidityTimeout'
 import { AddLiquidityReceipt } from './AddLiquidityReceipt'
-import { PoolActionModalFooter } from '../../PoolActionModalFooter'
+import { ActionModalFooter } from '../../../../../shared/components/modals/ActionModalFooter'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FireworksOverlay } from '@/lib/shared/components/modals/FireworksOverlay'
-import { TransactionModalHeader } from '../../PoolActionModalHeader'
+import { TransactionModalHeader } from '../../../../../shared/components/modals/TransactionModalHeader'
+import { usePoolRedirect } from '../../../pool.hooks'
 
 type Props = {
   isOpen: boolean
@@ -33,6 +34,7 @@ export function AddLiquidityModal({
   const initialFocusRef = useRef(null)
   const { transactionSteps, addLiquidityTxHash, hasQuoteContext } = useAddLiquidity()
   const { pool } = usePool()
+  const { redirectToPoolPage } = usePoolRedirect(pool)
 
   useEffect(() => {
     if (addLiquidityTxHash && !window.location.pathname.includes(addLiquidityTxHash)) {
@@ -87,9 +89,11 @@ export function AddLiquidityModal({
             )}
           </AnimatePresence>
         </ModalBody>
-        <PoolActionModalFooter
+        <ActionModalFooter
           isSuccess={!!addLiquidityTxHash}
           currentStep={transactionSteps.currentStep}
+          returnLabel="Return to pool"
+          returnAction={redirectToPoolPage}
         />
       </ModalContent>
     </Modal>
