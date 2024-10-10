@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { TransactionConfig } from '@/lib/modules/web3/contracts/contract.types'
 import { AddLiquidity } from '@balancer/sdk'
 import { SdkBuildAddLiquidityInput } from '../add-liquidity.types'
